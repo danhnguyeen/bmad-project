@@ -235,6 +235,28 @@ So that I don't lose my work when I close or reload the tab.
 **Then** my task list state is restored from localStorage
 **And** completed status and task order are preserved
 
+### Story 2.4: Visual Polish for Task Lifecycle UI
+
+As a user,
+I want the task lifecycle interface to feel premium and visually cohesive,
+So that completing, undoing, and managing tasks feels delightful instead of plain.
+
+**Acceptance Criteria:**
+
+**Given** I view the app in light or dark mode
+**When** I interact with the task input and lifecycle list surfaces
+**Then** the interface reflects the selected Premium Minimalist direction (high contrast, restrained surfaces, strong typography)
+**And** key lifecycle states use one consistent accent treatment instead of mixed ad hoc colors.
+
+**Given** interactive controls are visible (input, complete toggle, delete trigger, undo action)
+**When** I use keyboard or pointer
+**Then** all controls retain minimum 44x44 touch targets and visible `focus-visible` rings
+**And** state changes remain immediately perceivable without introducing loading states.
+
+**Given** reduced-motion is enabled
+**When** lifecycle state visuals update
+**Then** visual polish enhancements degrade safely without removing functional parity or accessibility feedback.
+
 ---
 
 ## Epic 3: List View & Filtering

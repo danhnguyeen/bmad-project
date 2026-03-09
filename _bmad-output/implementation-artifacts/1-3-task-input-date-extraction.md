@@ -1,6 +1,6 @@
 # Story 1.3: Primary Task Input with Natural Language Date Extraction
 
-Status: ready-for-dev
+Status: review
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -23,21 +23,21 @@ so that I can write "Buy milk tomorrow" and the system understands the temporal 
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Create use-task-nlp hook (AC: #2)
-  - [ ] Create `src/hooks/use-task-nlp.ts`
-  - [ ] Encapsulate chrono-node parsing logic
-  - [ ] Return { text, extractedAt?: number }
-- [ ] Task 2: Extend store for extracted dates (AC: #2)
-  - [ ] Add optional `extractedAt?: number` to Task type
-  - [ ] Extend addTask to accept extractedAt
-- [ ] Task 3: Add task input component (AC: #1, #2)
-  - [ ] Add shadcn Input (or create input in components/ui)
-  - [ ] Wire to store addTask and use-task-nlp
-  - [ ] Enter submits without separate button
-- [ ] Task 4: Auto-focus and layout (AC: #1)
-  - [ ] Auto-focus input on page load
-  - [ ] Integrate into page.tsx layout
-  - [ ] Input clears and stays focused after submit
+- [x] Task 1: Create use-task-nlp hook (AC: #2)
+  - [x] Create `src/hooks/use-task-nlp.ts`
+  - [x] Encapsulate chrono-node parsing logic
+  - [x] Return { text, extractedAt?: number }
+- [x] Task 2: Extend store for extracted dates (AC: #2)
+  - [x] Add optional `extractedAt?: number` to Task type
+  - [x] Extend addTask to accept extractedAt
+- [x] Task 3: Add task input component (AC: #1, #2)
+  - [x] Add shadcn Input (or create input in components/ui)
+  - [x] Wire to store addTask and use-task-nlp
+  - [x] Enter submits without separate button
+- [x] Task 4: Auto-focus and layout (AC: #1)
+  - [x] Auto-focus input on page load
+  - [x] Integrate into page.tsx layout
+  - [x] Input clears and stays focused after submit
 
 ## Dev Notes
 
@@ -135,10 +135,31 @@ addTask: (text: string, extractedAt?: number) => { ... }
 
 ### Agent Model Used
 
-(To be filled by dev agent)
+Auto (Cursor agent)
 
 ### Debug Log References
 
+(No blocking issues)
+
 ### Completion Notes List
 
+- Implemented use-task-nlp hook with parseTaskText (exported for tests) and useTaskNLP
+- Extended Task type with extractedAt?: number; addTask(text, extractedAt?)
+- Added shadcn Input via npx shadcn add input
+- Created TaskInput component: form submit on Enter, clears + refocuses after add
+- Auto-focus via useEffect + formRef.querySelector; integrated into page.tsx
+- Unit tests for parseTaskText and store addTask with extractedAt
+
 ### File List
+
+- src/hooks/use-task-nlp.ts (new)
+- src/hooks/use-task-nlp.test.ts (new)
+- src/lib/store.ts (modified: Task type, addTask, createTask)
+- src/lib/store.test.ts (modified: addTask with extractedAt test)
+- src/components/ui/input.tsx (new, shadcn)
+- src/components/task-input.tsx (new)
+- src/app/page.tsx (modified: TaskInput integration)
+
+## Change Log
+
+- 2026-03-08: Story 1.3 implementation complete. use-task-nlp hook, store extension for extractedAt, TaskInput with auto-focus and Enter submit.

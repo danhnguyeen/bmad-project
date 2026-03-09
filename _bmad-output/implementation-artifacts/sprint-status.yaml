@@ -42,22 +42,24 @@ story_location: "/Volumes/Data/server/bmad-project/_bmad-output/implementation-a
 development_status:
   # Epic 1: Zero-Friction Sandbox
   epic-1: in-progress
-  1-1-project-initialization-theme-strategy: in-progress
-  1-2-zustand-store-persistence: ready-for-dev
-  1-3-task-input-date-extraction: ready-for-dev
-  1-4-interactive-empty-state: ready-for-dev
+  1-1-project-initialization-theme-strategy: review
+  1-2-zustand-store-persistence: review
+  1-3-task-input-date-extraction: review
+  1-4-interactive-empty-state: review
+  1-5-empty-state-when-no-tasks: review
   epic-1-retrospective: optional
 
   # Epic 2: Physical Lifecycle
-  epic-2: backlog
-  2-1-physics-list-item: backlog
-  2-2-complete-reverse-status: backlog
-  2-3-delete-undo-deletion: backlog
+  epic-2: in-progress
+  2-1-physics-list-item: review
+  2-2-complete-reverse-status: review
+  2-3-delete-undo-deletion: review
+  2-4-ui-visual-polish: ready-for-dev
   epic-2-retrospective: optional
 
   # Epic 3: Organization & Preferences
-  epic-3: backlog
-  3-1-filter-active-completed: backlog
-  3-2-keyboard-accessibility: backlog
-  3-3-theme-reduced-motion: backlog
+  epic-3: in-progress
+  3-1-filter-active-completed: ready-for-dev
+  3-2-keyboard-accessibility: ready-for-dev
+  3-3-theme-reduced-motion: ready-for-dev
   epic-3-retrospective: optional

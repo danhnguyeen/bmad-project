@@ -1,6 +1,6 @@
 # Story 1.2: Configure Zustand Store with Task Schema and Persistence
 
-Status: ready-for-dev
+Status: review
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -21,19 +21,19 @@ so that the app can display and persist my task data across sessions.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Install Zustand (AC: #1)
-  - [ ] Run `npm install zustand`
-  - [ ] Verify package.json
-- [ ] Task 2: Create physics-configs.ts (AC: #1)
-  - [ ] Create `src/lib/physics-configs.ts`
-  - [ ] Export spring configurations (bouncy, gentle, etc.)
-- [ ] Task 3: Create Zustand store with persist (AC: #1)
-  - [ ] Create `src/lib/store.ts`
-  - [ ] Define Task type and schema
-  - [ ] Configure persist middleware for localStorage
-  - [ ] Implement add/update/delete with immutable array updates
-- [ ] Task 4: Handle Next.js hydration (AC: #1)
-  - [ ] Use skipHydration if needed to avoid SSR mismatch
+- [x] Task 1: Install Zustand (AC: #1)
+  - [x] Run `npm install zustand`
+  - [x] Verify package.json
+- [x] Task 2: Create physics-configs.ts (AC: #1)
+  - [x] Create `src/lib/physics-configs.ts`
+  - [x] Export spring configurations (bouncy, gentle, etc.)
+- [x] Task 3: Create Zustand store with persist (AC: #1)
+  - [x] Create `src/lib/store.ts`
+  - [x] Define Task type and schema
+  - [x] Configure persist middleware for localStorage
+  - [x] Implement add/update/delete with immutable array updates
+- [x] Task 4: Handle Next.js hydration (AC: #1)
+  - [x] Use skipHydration if needed to avoid SSR mismatch
 
 ## Dev Notes
 
@@ -132,4 +132,24 @@ All Framer Motion `transition` props MUST import from this file. No inline `stif
 
 ### Completion Notes List
 
+- Installed zustand ^5.0.11; verified package.json
+- Created `src/lib/physics-configs.ts` with bouncy, gentle, exit, tap, hover spring configs
+- Created `src/lib/store.ts` with Task schema, persist middleware (name: "task-store", localStorage), addTask/toggleTask/deleteTask/updateTask actions using immutable array updates, crypto.randomUUID() for ids
+- Added skipHydration: true and StoreHydration client component calling persist.rehydrate() in useLayoutEffect; mounted in root layout
+- SSR-safe storage getter returns noopStorage when typeof window === "undefined"
+- Added Vitest config (vitest.config.mts) and 5 unit tests for store logic and immutability; all pass
+- Build and lint pass
+
 ### File List
+
+- src/lib/physics-configs.ts (new)
+- src/lib/store.ts (new)
+- src/components/store-hydration.tsx (new)
+- src/app/layout.tsx (modified)
+- src/lib/store.test.ts (new)
+- vitest.config.mts (new)
+- package.json (modified: zustand dep, vitest devDep, test script)
+
+## Change Log
+
+- 2026-03-08: Implemented Zustand store with persist, physics-configs, hydration handling, and unit tests

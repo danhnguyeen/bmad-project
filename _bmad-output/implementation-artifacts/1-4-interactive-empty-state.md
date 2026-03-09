@@ -1,6 +1,6 @@
 # Story 1.4: Task List Display & Interactive Empty State
 
-Status: ready-for-dev
+Status: review
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -26,21 +26,21 @@ so that there is zero perceived delay between adding and seeing my task, and I u
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: Task list display (AC: #1)
-  - [ ] Create list component that maps tasks from store
-  - [ ] Content-centric column: max-w-2xl, centered
-  - [ ] Display task text (no complete/delete UI yet—Epic 2)
-- [ ] Task 2: Integrate list with page layout (AC: #1)
-  - [ ] Input above list in page.tsx
-  - [ ] 0ms add reflection (store is source of truth)
-- [ ] Task 3: Interactive empty state (AC: #2)
-  - [ ] Create empty state component
-  - [ ] Typography directing to input
-  - [ ] Subtle looping motion (Framer Motion)
-  - [ ] Show only when tasks.length === 0
-- [ ] Task 4: Layout and visual consistency (AC: #1, #2)
-  - [ ] Match visual design foundation (Premium Minimalist)
-  - [ ] Touch targets min 44x44px where interactive
+- [x] Task 1: Task list display (AC: #1)
+  - [x] Create list component that maps tasks from store
+  - [x] Content-centric column: max-w-2xl, centered
+  - [x] Display task text (no complete/delete UI yet—Epic 2)
+- [x] Task 2: Integrate list with page layout (AC: #1)
+  - [x] Input above list in page.tsx
+  - [x] 0ms add reflection (store is source of truth)
+- [x] Task 3: Interactive empty state (AC: #2)
+  - [x] Create empty state component
+  - [x] Typography directing to input
+  - [x] Subtle looping motion (Framer Motion)
+  - [x] Show only when tasks.length === 0
+- [x] Task 4: Layout and visual consistency (AC: #1, #2)
+  - [x] Match visual design foundation (Premium Minimalist)
+  - [x] Touch targets min 44x44px where interactive
 
 ## Dev Notes
 
@@ -130,10 +130,34 @@ From epics:
 
 ### Agent Model Used
 
-(To be filled by dev agent)
+Auto (Cursor agent)
 
 ### Debug Log References
 
+- `npm test` (initial RED phase): failed as expected before component implementation
+- `npm test` (after implementation): all tests passing (15/15)
+- `npm run lint`: passing
+
 ### Completion Notes List
 
+- Added `TaskList` component rendering semantic `ul/li` rows from store tasks.
+- Updated page layout to content-centric `max-w-2xl` column with input above conditional content.
+- Added `InteractiveEmptyState` with instructional typography and subtle looping Framer Motion animation.
+- Implemented reduced-motion fallback via `useReducedMotion()` and reused `springConfig.gentle`.
+- Added component tests for task list and empty state behaviors.
+
 ### File List
+
+- src/app/page.tsx (modified)
+- src/components/task-list.tsx (new)
+- src/components/interactive-empty-state.tsx (new)
+- src/components/task-list.test.tsx (new)
+- src/components/interactive-empty-state.test.tsx (new)
+- vitest.config.mts (modified)
+- vitest.setup.ts (new)
+- package.json (modified devDependencies)
+- package-lock.json (modified)
+
+## Change Log
+
+- 2026-03-08: Implemented Story 1.4 with task list display, interactive empty state, max-w-2xl layout, and accompanying tests.
