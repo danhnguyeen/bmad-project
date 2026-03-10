@@ -1,6 +1,6 @@
 # Story 3.1: Filter Active Completed
 
-Status: ready-for-dev
+Status: review
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -32,20 +32,20 @@ so that I can focus on active work or review completed items.
 
 ## Tasks / Subtasks
 
-- [ ] Add filter state model and selector (AC: #1, #2, #3)
-  - [ ] Extend `src/lib/store.ts` with a typed filter state (`all | active | completed`) and update action.
-  - [ ] Add a memo-safe selector for visible tasks based on `tasks` and `filter`.
-- [ ] Implement filter controls UI (AC: #1, #2, #3)
-  - [ ] Add filter controls in `src/app/page.tsx` or a dedicated `src/components/task-filters.tsx`.
-  - [ ] Ensure selected filter has clear visual state (active style + accessible state attribute).
-  - [ ] Keep controls keyboard operable and focus-visible.
-- [ ] Integrate filtered data with task list rendering (AC: #1, #2, #4)
-  - [ ] Pass filtered tasks into `TaskList` without changing delete/toggle behavior.
-  - [ ] Ensure empty-state behavior is correct for "no tasks at all" vs "no tasks for selected filter".
-- [ ] Add tests for filter behavior and regressions (AC: #1, #2, #3, #4)
-  - [ ] Verify each filter shows the correct task subset.
-  - [ ] Verify selected-filter visual/accessibility state.
-  - [ ] Verify no reload and no loading indicators introduced.
+- [x] Add filter state model and selector (AC: #1, #2, #3)
+  - [x] Extend `src/lib/store.ts` with a typed filter state (`all | active | completed`) and update action.
+  - [x] Add a memo-safe selector for visible tasks based on `tasks` and `filter`.
+- [x] Implement filter controls UI (AC: #1, #2, #3)
+  - [x] Add filter controls in `src/app/page.tsx` or a dedicated `src/components/task-filters.tsx`.
+  - [x] Ensure selected filter has clear visual state (active style + accessible state attribute).
+  - [x] Keep controls keyboard operable and focus-visible.
+- [x] Integrate filtered data with task list rendering (AC: #1, #2, #4)
+  - [x] Pass filtered tasks into `TaskList` without changing delete/toggle behavior.
+  - [x] Ensure empty-state behavior is correct for "no tasks at all" vs "no tasks for selected filter".
+- [x] Add tests for filter behavior and regressions (AC: #1, #2, #3, #4)
+  - [x] Verify each filter shows the correct task subset.
+  - [x] Verify selected-filter visual/accessibility state.
+  - [x] Verify no reload and no loading indicators introduced.
 
 ## Dev Notes
 
@@ -134,17 +134,32 @@ Auto (Cursor agent)
 
 ### Debug Log References
 
-- Story context creation only (no implementation run in this step).
+- `npm test`
+- `npm run lint`
 
 ### Completion Notes List
 
-- Story context prepared with architecture guardrails, acceptance criteria, testing expectations, and anti-pattern prevention.
+- Added typed global filter state (`all | active | completed`) with store action and pure + memo-safe visible task selectors in `src/lib/store.ts`.
+- Added accessible `TaskFilters` segmented control with active visual state, `aria-pressed`, and keyboard-operable button interactions.
+- Wired page rendering to global filter state, passed filtered tasks into `TaskList`, and added filtered-empty messaging separate from the global empty tutorial state.
+- Added and updated tests to cover selector behavior, filter control accessibility, and page-level filtering integration while preserving instant, synchronous rendering behavior.
 
 ### File List
 
-- _bmad-output/implementation-artifacts/3-1-filter-active-completed.md (new)
+- `src/lib/store.ts`
+- `src/lib/store.test.ts`
+- `src/components/task-filters.tsx`
+- `src/components/task-filters.test.tsx`
+- `src/app/page.tsx`
+- `src/app/page.test.tsx`
+- `_bmad-output/implementation-artifacts/sprint-status.yaml`
+- `_bmad-output/implementation-artifacts/3-1-filter-active-completed.md`
+
+## Change Log
+
+- 2026-03-09: Implemented Story 3.1 active/completed/all filtering with Zustand filter state, accessible filter controls, filtered list integration, and expanded regression tests.
 
 ## Story Completion Status
 
-- Story status: `ready-for-dev`
-- Completion note: Ultimate context engine analysis completed - comprehensive developer guide created.
+- Story status: `review`
+- Completion note: Story implementation complete, validations green, and artifact tracking updated for review.

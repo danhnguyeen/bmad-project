@@ -41,10 +41,10 @@ export function PhysicsListItem({ task, onToggle, onDelete }: PhysicsListItemPro
       whileHover={isReducedMotion ? undefined : "hover"}
       whileTap={isReducedMotion ? undefined : "tap"}
       transition={isReducedMotion ? { duration: 0.15 } : springConfig.gentle}
-      className="min-h-11 rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+      className="flex items-center justify-between border-b border-gray-200 px-3 py-3 text-sm text-zinc-900 last:border-b-0 dark:border-zinc-700 dark:text-zinc-100"
       data-reduced-motion={isReducedMotion}
     >
-      <div className="flex items-center gap-3">
+      <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2">
         <AnimatedCheckbox
           checked={task.completed}
           onToggle={() => onToggle(task.id)}
@@ -53,29 +53,36 @@ export function PhysicsListItem({ task, onToggle, onDelete }: PhysicsListItemPro
         <span
           className={
             task.completed
-              ? "flex-1 text-zinc-500 line-through dark:text-zinc-400"
-              : "flex-1"
+              ? "min-w-0 flex-1 text-zinc-500 line-through dark:text-zinc-400"
+              : "min-w-0 flex-1"
           }
         >
           {task.text}
         </span>
-        <motion.button
-          type="button"
-          aria-label={`Delete ${task.text}`}
-          data-task-delete-id={task.id}
-          variants={controlVariants}
-          initial="initial"
-          animate="animate"
-          exit="exit"
-          whileHover={isReducedMotion ? undefined : "hover"}
-          whileTap={isReducedMotion ? undefined : "tap"}
-          transition={springConfig.tap}
-          onClick={() => onDelete(task.id)}
-          className="rounded border border-zinc-300 px-2 py-1 text-xs text-zinc-700 outline-none ring-offset-2 transition-colors hover:bg-zinc-100 focus-visible:ring-2 focus-visible:ring-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
-        >
-          Delete
-        </motion.button>
-      </div>
+      </label>
+      <motion.button
+        type="button"
+        aria-label={`Delete ${task.text}`}
+        data-task-delete-id={task.id}
+        data-reduced-motion={isReducedMotion}
+        variants={controlVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        whileHover={isReducedMotion ? undefined : "hover"}
+        whileTap={isReducedMotion ? undefined : "tap"}
+        transition={isReducedMotion ? { duration: 0.1 } : springConfig.tap}
+        onClick={() => onDelete(task.id)}
+        onKeyDown={(event) => {
+          if (event.key === "Delete" || event.key === "Backspace") {
+            event.preventDefault();
+            onDelete(task.id);
+          }
+        }}
+        className="shrink-0 rounded px-2 py-1 text-sm font-medium text-red-500 outline-none transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:hover:bg-red-950/30 dark:hover:text-red-400 dark:focus-visible:ring-blue-400"
+      >
+        Delete
+      </motion.button>
     </motion.li>
   );
 }

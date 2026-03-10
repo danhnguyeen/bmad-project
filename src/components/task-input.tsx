@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { useTaskStore } from "@/lib/store";
 import { useTaskNLP } from "@/hooks/use-task-nlp";
@@ -9,6 +9,7 @@ export function TaskInput() {
   const formRef = useRef<HTMLFormElement>(null);
   const addTask = useTaskStore((s) => s.addTask);
   const { parseTask } = useTaskNLP();
+  const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
     const input = formRef.current?.querySelector<HTMLInputElement>("input");
@@ -28,6 +29,7 @@ export function TaskInput() {
       if (!text) return;
 
       addTask(text, extractedAt);
+      setAnnouncement(`Task added: ${text}`);
       input.value = "";
       input.focus();
     },
@@ -35,12 +37,17 @@ export function TaskInput() {
   );
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="w-full">
-      <Input
-        type="text"
-        placeholder="Add a task…"
-        aria-label="Add a task"
-      />
-    </form>
+    <>
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </p>
+      <form ref={formRef} onSubmit={handleSubmit} className="w-full">
+        <Input
+          type="text"
+          placeholder="Add new task"
+          aria-label="Add a task"
+        />
+      </form>
+    </>
   );
 }

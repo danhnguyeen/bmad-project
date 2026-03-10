@@ -1,13 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
 import { TaskList } from "./task-list";
-import type { Task, DeletedTaskSnapshot } from "@/lib/store";
+import type { Task, DeletedTaskSnapshot, TaskFilter } from "@/lib/store";
 import { useReducedMotion } from "framer-motion";
 import { toast } from "sonner";
 
 const mockToggleTask = vi.fn();
 const mockDeleteTask = vi.fn();
 const mockRestoreTask = vi.fn();
+let mockFilter: TaskFilter = "all";
 
 vi.mock("sonner", () => {
   const mockedToast = Object.assign(vi.fn(), { dismiss: vi.fn() });
@@ -25,11 +27,13 @@ vi.mock("@/lib/store", async () => {
       toggleTask: (id: string) => void;
       deleteTask: (id: string) => DeletedTaskSnapshot | null;
       restoreTask: (snapshot: DeletedTaskSnapshot) => void;
+      filter: TaskFilter;
     }) => unknown) =>
       selector({
         toggleTask: mockToggleTask,
         deleteTask: mockDeleteTask,
         restoreTask: mockRestoreTask,
+        filter: mockFilter,
       }),
   };
 });
@@ -62,6 +66,7 @@ const mockTasks: Task[] = [
 describe("TaskList", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockFilter = "all";
     vi.mocked(useReducedMotion).mockReturnValue(false);
     mockDeleteTask.mockReturnValue({
       task: mockTasks[0],
@@ -98,8 +103,8 @@ describe("TaskList", () => {
 
     const controls = screen.getAllByRole("checkbox");
     expect(controls).toHaveLength(2);
-    expect(controls[0]).toHaveAttribute("aria-checked", "false");
-    expect(controls[1]).toHaveAttribute("aria-checked", "true");
+    expect(controls[0]).not.toBeChecked();
+    expect(controls[1]).toBeChecked();
   });
 
   it("wires complete and delete actions to store callbacks", () => {
@@ -127,11 +132,14 @@ describe("TaskList", () => {
       })
     );
 
-    const toastAction = vi.mocked(toast).mock.calls[0][1] as {
-      action: { onClick: () => void };
+    const toastAction = vi.mocked(toast).mock.calls[0][1] as unknown as {
+      action: { onClick: (event?: MouseEvent) => void };
     };
-    toastAction.action.onClick();
+    act(() => {
+      toastAction.action.onClick();
+    });
     expect(mockRestoreTask).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("status")).toHaveTextContent("Task restored: Buy groceries");
   });
 
   it("does not introduce browser confirm for delete flow", () => {
@@ -153,13 +161,69 @@ describe("TaskList", () => {
     render(<TaskList tasks={mockTasks} />);
 
     expect(screen.getByRole("list")).toBeInTheDocument();
-    expect(screen.getByRole("checkbox", { name: /complete review pr/i })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    );
+    expect(screen.getByRole("checkbox", { name: /complete review pr/i })).toBeChecked();
 
     fireEvent.click(screen.getByRole("button", { name: /delete buy groceries/i }));
     expect(mockDeleteTask).toHaveBeenCalledWith("1");
     expect(toast).toHaveBeenCalled();
+  });
+
+  it("supports Delete and Backspace activation on delete control", () => {
+    render(<TaskList tasks={mockTasks} />);
+    const deleteButton = screen.getByRole("button", { name: /delete buy groceries/i });
+
+    fireEvent.keyDown(deleteButton, { key: "Delete" });
+    fireEvent.keyDown(deleteButton, { key: "Backspace" });
+
+    expect(mockDeleteTask).toHaveBeenCalledTimes(2);
+    expect(mockDeleteTask).toHaveBeenNthCalledWith(1, "1");
+    expect(mockDeleteTask).toHaveBeenNthCalledWith(2, "1");
+  });
+
+  it("announces completion and deletion state changes in live region", () => {
+    render(<TaskList tasks={mockTasks} />);
+
+    fireEvent.click(screen.getByRole("checkbox", { name: /complete buy groceries/i }));
+    expect(screen.getByRole("status")).toHaveTextContent("Task completed: Buy groceries");
+
+    fireEvent.click(screen.getByRole("button", { name: /delete buy groceries/i }));
+    expect(screen.getByRole("status")).toHaveTextContent("Task deleted: Buy groceries");
+  });
+
+  it("restores focus to neighboring delete control after deletion", async () => {
+    const focus = vi.fn();
+    const querySpy = vi
+      .spyOn(document, "querySelector")
+      .mockReturnValue({ focus } as unknown as HTMLButtonElement);
+    const { rerender } = render(<TaskList tasks={mockTasks} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /delete buy groceries/i }));
+    rerender(<TaskList tasks={[mockTasks[1]]} />);
+    await Promise.resolve();
+
+    expect(querySpy).toHaveBeenCalledWith('[data-task-delete-id="2"]');
+    expect(focus).toHaveBeenCalled();
+    querySpy.mockRestore();
+  });
+
+  it("keeps focus continuity when a filtered toggle removes an item", async () => {
+    mockFilter = "active";
+    const activeTasks: Task[] = [
+      { id: "a1", text: "Task A", completed: false, createdAt: 1 },
+      { id: "a2", text: "Task B", completed: false, createdAt: 2 },
+    ];
+    const focus = vi.fn();
+    const querySpy = vi
+      .spyOn(document, "querySelector")
+      .mockReturnValue({ focus } as unknown as HTMLButtonElement);
+    const { rerender } = render(<TaskList tasks={activeTasks} />);
+
+    fireEvent.click(screen.getByRole("checkbox", { name: /complete task a/i }));
+    rerender(<TaskList tasks={[activeTasks[1]]} />);
+    await Promise.resolve();
+
+    expect(querySpy).toHaveBeenCalledWith('[data-task-delete-id="a2"]');
+    expect(focus).toHaveBeenCalled();
+    querySpy.mockRestore();
   });
 });

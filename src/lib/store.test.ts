@@ -1,5 +1,40 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { useTaskStore } from "./store";
+import {
+  createVisibleTasksSelector,
+  selectVisibleTasks,
+  type Task,
+  useTaskStore,
+} from "./store";
+
+const tasks: Task[] = [
+  { id: "1", text: "Task A", completed: false, createdAt: 1 },
+  { id: "2", text: "Task B", completed: true, createdAt: 2 },
+];
+
+describe("selectVisibleTasks", () => {
+  it("returns all tasks for all filter", () => {
+    expect(selectVisibleTasks(tasks, "all")).toEqual(tasks);
+  });
+
+  it("returns only incomplete tasks for active filter", () => {
+    expect(selectVisibleTasks(tasks, "active")).toEqual([tasks[0]]);
+  });
+
+  it("returns only complete tasks for completed filter", () => {
+    expect(selectVisibleTasks(tasks, "completed")).toEqual([tasks[1]]);
+  });
+});
+
+describe("createVisibleTasksSelector", () => {
+  it("reuses previous result when state references do not change", () => {
+    const selector = createVisibleTasksSelector();
+    const state = { tasks, filter: "active" as const };
+
+    const first = selector(state);
+    const second = selector(state);
+    expect(second).toBe(first);
+  });
+});
 
 describe("useTaskStore", () => {
   beforeEach(() => {

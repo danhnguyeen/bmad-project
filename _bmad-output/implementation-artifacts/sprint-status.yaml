@@ -54,12 +54,12 @@ development_status:
   2-1-physics-list-item: review
   2-2-complete-reverse-status: review
   2-3-delete-undo-deletion: review
-  2-4-ui-visual-polish: ready-for-dev
+  2-4-ui-visual-polish: review
   epic-2-retrospective: optional
 
   # Epic 3: Organization & Preferences
   epic-3: in-progress
-  3-1-filter-active-completed: ready-for-dev
-  3-2-keyboard-accessibility: ready-for-dev
-  3-3-theme-reduced-motion: ready-for-dev
+  3-1-filter-active-completed: review
+  3-2-keyboard-accessibility: review
+  3-3-theme-reduced-motion: review
   epic-3-retrospective: optional

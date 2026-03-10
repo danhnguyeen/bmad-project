@@ -238,15 +238,20 @@ So that I don't lose my work when I close or reload the tab.
 ### Story 2.4: Visual Polish for Task Lifecycle UI
 
 As a user,
-I want the task lifecycle interface to feel premium and visually cohesive,
-So that completing, undoing, and managing tasks feels delightful instead of plain.
+I want the task lifecycle interface to match the design of the todo.html reference,
+So that the app looks clean, familiar, and visually cohesive.
+
+**Design Reference:** `/Users/danhnguyen/Downloads/todo.html` — gray background, white card with shadow and rounded corners, blue accent for primary actions, red for delete, bordered list rows, line-through for completed.
 
 **Acceptance Criteria:**
 
-**Given** I view the app in light or dark mode
-**When** I interact with the task input and lifecycle list surfaces
-**Then** the interface reflects the selected Premium Minimalist direction (high contrast, restrained surfaces, strong typography)
-**And** key lifecycle states use one consistent accent treatment instead of mixed ad hoc colors.
+**Given** I view the app in light mode
+**When** I see the main layout
+**Then** the design matches the todo.html reference (gray page background, white card with shadow, centered column, blue/red accents).
+
+**Given** I view the app in dark mode
+**When** I see the main layout
+**Then** equivalent dark surfaces and contrast are used (dark background, elevated card, adjusted accents).
 
 **Given** interactive controls are visible (input, complete toggle, delete trigger, undo action)
 **When** I use keyboard or pointer

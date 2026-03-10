@@ -8,7 +8,7 @@ export function InteractiveEmptyState() {
   const isReducedMotion = Boolean(prefersReducedMotion);
 
   return (
-    <div className="w-full rounded-lg border border-dashed border-zinc-300 px-4 py-6 text-center dark:border-zinc-800">
+    <div className="w-full rounded-lg border border-dashed border-gray-300 px-4 py-6 text-center dark:border-zinc-700">
       <p className="text-base font-medium text-zinc-900 dark:text-zinc-100">
         Add your first task above
       </p>

@@ -1,6 +1,6 @@
 # Story 3.2: Keyboard Accessibility
 
-Status: ready-for-dev
+Status: review
 
 <!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
 
@@ -31,24 +31,24 @@ so that I can add, complete, delete, and filter tasks using only the keyboard.
 
 ## Tasks / Subtasks
 
-- [ ] Audit and enforce keyboard focus order (AC: #1, #3)
-  - [ ] Confirm logical tab sequence across input, filters, list controls, theme toggle.
-  - [ ] Resolve any unreachable or hidden-focus controls.
-  - [ ] Standardize focus-visible class usage for all custom controls.
-- [ ] Ensure keyboard activation parity for all actions (AC: #2)
-  - [ ] Verify Enter/Space behaviors on custom interactive components.
-  - [ ] Verify delete/remove keyboard pathways remain consistent and conflict-free.
-  - [ ] Ensure no keyboard trap exists in list or toast interactions.
-- [ ] Strengthen focus continuity after state changes (AC: #2)
-  - [ ] Preserve or restore focus appropriately after delete and undo.
-  - [ ] Keep filter switching from causing focus loss or page jumps.
-- [ ] Validate announcement pathways (AC: #4)
-  - [ ] Confirm Sonner and other dynamic changes are announced politely and clearly.
-  - [ ] Add explicit live-region helper only if existing behavior is insufficient.
-- [ ] Add robust keyboard-first tests (AC: #1, #2, #3, #4)
-  - [ ] Add RTL tests for tab order and key-triggered actions.
-  - [ ] Add regression tests for focus continuity across delete/undo and filtering.
-  - [ ] Add accessibility assertions for focus-visible and ARIA roles/states.
+- [x] Audit and enforce keyboard focus order (AC: #1, #3)
+  - [x] Confirm logical tab sequence across input, filters, list controls, theme toggle.
+  - [x] Resolve any unreachable or hidden-focus controls.
+  - [x] Standardize focus-visible class usage for all custom controls.
+- [x] Ensure keyboard activation parity for all actions (AC: #2)
+  - [x] Verify Enter/Space behaviors on custom interactive components.
+  - [x] Verify delete/remove keyboard pathways remain consistent and conflict-free.
+  - [x] Ensure no keyboard trap exists in list or toast interactions.
+- [x] Strengthen focus continuity after state changes (AC: #2)
+  - [x] Preserve or restore focus appropriately after delete and undo.
+  - [x] Keep filter switching from causing focus loss or page jumps.
+- [x] Validate announcement pathways (AC: #4)
+  - [x] Confirm Sonner and other dynamic changes are announced politely and clearly.
+  - [x] Add explicit live-region helper only if existing behavior is insufficient.
+- [x] Add robust keyboard-first tests (AC: #1, #2, #3, #4)
+  - [x] Add RTL tests for tab order and key-triggered actions.
+  - [x] Add regression tests for focus continuity across delete/undo and filtering.
+  - [x] Add accessibility assertions for focus-visible and ARIA roles/states.
 
 ## Dev Notes
 
@@ -137,17 +137,36 @@ Auto (Cursor agent)
 
 ### Debug Log References
 
-- Story context creation only (no implementation run in this step).
+- `npm test` (pass, 51/51)
+- `npm run lint` (pass)
 
 ### Completion Notes List
 
-- Story context prepared with keyboard parity and accessibility guardrails, including deterministic focus and announcement requirements.
+- Implemented keyboard parity updates across task controls, including Delete/Backspace support on delete buttons and existing Enter/Space parity on checkbox controls.
+- Added deterministic focus continuity logic for filtered toggle removals and retained delete/undo focus restoration behavior.
+- Added explicit polite live-region announcements for add/complete/delete/restore transitions to improve screen reader feedback for dynamic state changes.
+- Standardized high-visibility `focus-visible` ring treatment across custom checkbox, filter, and delete controls in light/dark themes.
+- Added regression tests for keyboard activation, focus continuity after delete/undo/filter transitions, and live-region/focus-visible accessibility hooks.
 
 ### File List
 
-- _bmad-output/implementation-artifacts/3-2-keyboard-accessibility.md (new)
+- _bmad-output/implementation-artifacts/3-2-keyboard-accessibility.md (updated)
+- _bmad-output/implementation-artifacts/sprint-status.yaml (updated)
+- src/components/task-list.tsx (updated)
+- src/components/task-input.tsx (updated)
+- src/components/task-filters.tsx (updated)
+- src/components/animated/animated-checkbox.tsx (updated)
+- src/components/animated/physics-list-item.tsx (updated)
+- src/components/task-list.test.tsx (updated)
+- src/components/task-filters.test.tsx (updated)
+- src/components/animated/physics-list-item.test.tsx (updated)
+- src/components/task-input.test.tsx (new)
+
+## Change Log
+
+- 2026-03-09: Implemented keyboard accessibility improvements for parity and focus continuity, added explicit live-region announcements for dynamic task changes, and expanded accessibility-focused tests for regression coverage.
 
 ## Story Completion Status
 
-- Story status: `ready-for-dev`
-- Completion note: Ultimate context engine analysis completed - comprehensive developer guide created.
+- Story status: `review`
+- Completion note: Implementation complete; all tests and lint checks pass; story is ready for code review.

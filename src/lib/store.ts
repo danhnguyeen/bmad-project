@@ -15,14 +15,46 @@ export type DeletedTaskSnapshot = {
   deletedAt: number;
 };
 
-type TaskStore = {
+export type TaskFilter = "all" | "active" | "completed";
+
+type TaskStoreState = {
   tasks: Task[];
+  filter: TaskFilter;
+};
+
+type TaskStoreActions = {
   addTask: (text: string, extractedAt?: number) => void;
   toggleTask: (id: string) => void;
   deleteTask: (id: string) => DeletedTaskSnapshot | null;
   restoreTask: (snapshot: DeletedTaskSnapshot) => void;
   updateTask: (id: string, partial: Partial<Pick<Task, "text" | "completed">>) => void;
+  setFilter: (filter: TaskFilter) => void;
 };
+
+type TaskStore = TaskStoreState & TaskStoreActions;
+
+export function selectVisibleTasks(tasks: Task[], filter: TaskFilter): Task[] {
+  if (filter === "active") return tasks.filter((task) => !task.completed);
+  if (filter === "completed") return tasks.filter((task) => task.completed);
+  return tasks;
+}
+
+export function createVisibleTasksSelector() {
+  let prevTasks: Task[] | null = null;
+  let prevFilter: TaskFilter | null = null;
+  let prevResult: Task[] = [];
+
+  return (state: TaskStoreState) => {
+    if (state.tasks === prevTasks && state.filter === prevFilter) {
+      return prevResult;
+    }
+
+    prevTasks = state.tasks;
+    prevFilter = state.filter;
+    prevResult = selectVisibleTasks(state.tasks, state.filter);
+    return prevResult;
+  };
+}
 
 function createTask(text: string, extractedAt?: number): Task {
   return {
@@ -49,6 +81,7 @@ export const useTaskStore = create<TaskStore>()(
   persist(
     (set, get) => ({
       tasks: [],
+      filter: "all",
       addTask: (text, extractedAt) =>
         set((state) => ({
           tasks: [...state.tasks, createTask(text, extractedAt)],
@@ -93,6 +126,7 @@ export const useTaskStore = create<TaskStore>()(
             t.id === id ? { ...t, ...partial } : t
           ),
         })),
+      setFilter: (filter) => set({ filter }),
     }),
     {
       name: "task-store",
